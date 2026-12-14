@@ -7,7 +7,7 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;co
 [hidden]{display:none!important}
 .chat{--c:var(--chat);--l:var(--chat-l)}.do{--c:var(--do);--l:var(--do-l)}.on{--c:var(--on);--l:var(--on-l)}.make{--c:var(--make);--l:var(--make-l)}
 .slide{display:none;position:absolute;inset:0 0 3.5rem;padding:2.6rem 5rem 1rem;flex-direction:column;justify-content:center;gap:1.4rem;overflow-y:auto}
-.slide.active{display:flex}
+.slide.active{display:flex}.slide>*{flex:none}
 .tint-chat{background:var(--chat-l)}.tint-do{background:var(--do-l)}.tint-on{background:var(--on-l)}
 h1{font-size:6rem;line-height:1.15;font-weight:900}
 h2{font-size:2.9rem;line-height:1.28;font-weight:900;text-wrap:balance}
