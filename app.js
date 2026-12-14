@@ -69,6 +69,7 @@ TOK.forEach(([label, parts], i) => {
     $('#tokText').replaceChildren(...p.map(x => el('span', { textContent: x.trim() })));
     $('#tokCount').replaceChildren('約 ', el('b', { textContent: p.length }), ' 個 token');
   };
+  b.setAttribute('aria-pressed', false);
   $('#tokBtns').append(b);
   if (!i) b.click();
 });
