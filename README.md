@@ -1,11 +1,12 @@
 # 你只跟 AI 聊天嗎？
 
-給只用過聊天 AI 的人看的互動投影片：token、LLM、AI agent、常駐型個人 agent（Muse、dot、Claude Duet），以及 Gemini、Claude、ChatGPT 三家的對照。
+給只用過聊天 AI 的人看的互動投影片：用顧問、幫手、師傅、管家四種角色，解釋 token、LLM、AI agent 和 Muse 這類常駐 agent，並比較 Google、Anthropic、OpenAI 的產品與訂閱價格。
 
 線上觀看：https://k1vink1vin.github.io/ai-beyond-chat/
 
 - `←` `→` 或空白鍵翻頁，手機可左右滑
-- `N` 開關講稿，`F` 全螢幕
+- `N` 開啟講者視窗（講稿、下一頁預覽、計時），投影畫面不會出現講稿
+- `F` 全螢幕。投影時螢幕請設成「延伸」，不要用「鏡像」
 - 網址加 `#12` 可直接開到第 12 頁
 - 瀏覽器列印可存成 PDF
 

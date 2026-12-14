@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>講者視窗</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#14213d;color:#fff;height:100vh;display:grid;grid-template-rows:auto 1fr auto;line-height:1.7}
+header,footer{display:flex;align-items:center;gap:1rem;padding:.8rem 1.5rem;background:#0d1629}
+header b{font-size:1.3rem}#time{margin-left:auto;font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:1fr 300px;gap:2rem;padding:1.5rem;overflow:auto}
+#notes{font-size:1.7rem;text-wrap:pretty}
+#nextBox p{margin-bottom:.5rem;color:#c3cee4}
+#frame{width:300px;height:169px;overflow:hidden;border-radius:.5rem;background:#eef2f8}
+iframe{width:1280px;height:720px;border:0;transform:scale(.2344);transform-origin:0 0;pointer-events:none}
+button{font:inherit;font-weight:700;color:#fff;background:transparent;border:2px solid #7788ab;border-radius:.6rem;padding:.4rem 1.2rem;cursor:pointer}
+button:hover{background:#33456b}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer button{flex:1;padding:.8rem;font-size:1.2rem}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b id="title">等待投影片連線⋯⋯</b><span id="time">00:00</span><button id="reset">計時歸零</button></header>
+<main><p id="notes">請從投影片按 N 或「講者視窗」開啟這一頁。</p>
+<div id="nextBox"><p id="next"></p><div id="frame" hidden><iframe title="下一頁預覽" tabindex="-1"></iframe></div></div></main>
+<footer><button id="prev">← 上一頁</button><button id="fwd">下一頁 →</button></footer>
+<script>
+const $ = id => document.getElementById(id);
+const chan = new BroadcastChannel('deck-' + new URLSearchParams(location.search).get('s'));
+const frame = document.querySelector('iframe');
+chan.onmessage = ({ data: d }) => {
+  if (d.notes === undefined) return;
+  $('title').textContent = `${d.i + 1}/${d.total}　${d.title}`;
+  $('notes').textContent = d.notes;
+  $('next').textContent = d.next ? '下一頁：' + d.next : '最後一頁了';
+  $('frame').hidden = !d.next;
+  if (d.next) { const u = 'index.html?preview#' + (d.i + 2); frame.src ? frame.contentWindow.location.replace(u) : frame.src = u; }
+};
+chan.postMessage({ ask: true });
+const move = n => chan.postMessage({ move: n });
+$('prev').onclick = () => move(-1); $('fwd').onclick = () => move(1);
+addEventListener('keydown', e => {
+  if (e.key === ' ' && e.target.matches('button')) return;
+  const n = { ArrowRight: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+  if (n) { e.preventDefault(); move(n); }
+});
+let t0 = Date.now();
+$('reset').onclick = () => { t0 = Date.now(); tick(); };
+const tick = () => { const s = Math.floor((Date.now() - t0) / 1000); $('time').textContent = [s / 60, s % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':'); };
+setInterval(tick, 500);
+</script>
+</body>
+</html>

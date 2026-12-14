@@ -2,8 +2,17 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
 /* ---------- 翻頁 ---------- */
-const slides = $$('.slide'), jump = $('#jump'), panel = $('#notesPanel');
+const slides = $$('.slide'), jump = $('#jump');
 let cur = -1;
+
+/* 講者視窗：講稿只送到另一個視窗，不會出現在這個（投影的）畫面。
+   每個投影分頁有自己的頻道，同時開兩份也不會互相控制。 */
+const preview = new URLSearchParams(location.search).has('preview');
+let sid; try { sid = sessionStorage.sid ||= Math.random().toString(36).slice(2); } catch { sid = 'deck'; }
+const chan = !preview && 'BroadcastChannel' in window ? new BroadcastChannel('deck-' + sid) : null;
+const tell = () => chan?.postMessage({ i: cur, total: slides.length, title: slides[cur].dataset.title, notes: $('.notes', slides[cur]).textContent, next: slides[cur + 1]?.dataset.title || '' });
+if (chan) chan.onmessage = e => e.data.ask ? tell() : go(cur + e.data.move);
+if (preview) document.body.classList.add('preview');
 slides.forEach((s, i) => jump.append(el('option', { value: i, textContent: `${i + 1}/${slides.length} ${s.dataset.title}` })));
 function go(i) {
   i = Math.max(0, Math.min(slides.length - 1, i));
@@ -14,22 +23,22 @@ function go(i) {
   jump.value = i;
   $('#prog').style.width = (i + 1) / slides.length * 100 + '%';
   $('#prev').disabled = i === 0; $('#next').disabled = i === slides.length - 1;
-  panel.textContent = $('.notes', slides[i]).textContent;
   history.replaceState(null, '', '#' + (i + 1));
+  tell();
 }
 const fromHash = () => go((parseInt(location.hash.slice(1), 10) || 1) - 1);
 $('#prev').onclick = () => go(cur - 1);
 $('#next').onclick = () => go(cur + 1);
 jump.onchange = () => { go(+jump.value); jump.blur(); };
 addEventListener('hashchange', fromHash);
-const toggleNotes = () => { panel.hidden = !panel.hidden; $('#notesBtn').setAttribute('aria-pressed', !panel.hidden); };
+const openNotes = () => window.open('presenter.html?s=' + sid, 'notes-' + sid, 'popup,width=900,height=640');
 const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
-$('#notesBtn').onclick = toggleNotes; $('#fs').onclick = toggleFs;
+$('#notesBtn').onclick = openNotes; $('#fs').onclick = toggleFs;
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('select')) return;
   if (e.key === ' ' && e.target.matches('button,summary,a')) return;
   const act = { ArrowRight: () => go(cur + 1), PageDown: () => go(cur + 1), ' ': () => go(cur + 1), ArrowLeft: () => go(cur - 1), PageUp: () => go(cur - 1),
-    Home: () => go(0), End: () => go(slides.length - 1), n: toggleNotes, f: toggleFs }[e.key];
+    Home: () => go(0), End: () => go(slides.length - 1), n: openNotes, f: toggleFs }[e.key];
   if (act) { e.preventDefault(); act(); }
 });
 let t0 = null;
@@ -39,20 +48,6 @@ addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - t0.clientX, dy = e.changedTouches[0].clientY - t0.clientY;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2) go(cur + (dx < 0 ? 1 : -1));
 });
-
-/* ---------- 三種 AI ---------- */
-const SAME = {
-  chat: ['第一天赤崁樓、第二天安平、第三天奇美博物館。需要我推薦餐廳嗎？', '它給你答案', '訂房、排表、查公休，都還是你來。'],
-  do: ['行程表做好了。我查過營業時間，把公休的店換掉，預算也算在第二頁。', '它把事情做完', '你交代一次，它交出成品，然後收工。'],
-  on: ['早安，你們出發那天的餐廳臨時公休。我找到兩家類似的，要換哪一家？', '它主動來找你', '你沒有問，它一直記得這趟旅行。']
-};
-$$('.tabs button').forEach(b => b.onclick = () => {
-  $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  const [say, head, body] = SAME[b.dataset.k];
-  const box = $('#sameTask'); box.className = 'answer ' + b.dataset.k;
-  box.replaceChildren(el('p', { className: 'b', textContent: say }), el('div', {}, el('strong', { textContent: head }), el('p', { textContent: body })));
-});
-$('.tabs button').click();
 
 /* ---------- Token ---------- */
 const TOK = [
@@ -109,10 +104,10 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { 
 
 /* ---------- 該找誰 ---------- */
 const WHO = {
-  chat: ['chat', '你要的是答案，聊天就夠了', ['Gemini「對話」', 'Claude 對話', 'ChatGPT「Chat」']],
-  task: ['do', '你要它做完，交辦出去', ['Gemini「任務」', 'Claude 對話（直接交辦）', 'ChatGPT「Work」']],
-  code: ['do', '要動電腦檔案或做網站，用工作台', ['Antigravity', 'Claude Code', 'Codex']],
-  on: ['on', '你要它一直顧著，找管家', ['Muse', 'Claude Duet', 'dot（ChatGPT）', 'Gemini「任務」加排程']]
+  chat: ['chat', '找顧問，你要的是答案', ['Gemini「對話」', 'Claude 對話', 'ChatGPT「Chat」']],
+  task: ['do', '找幫手，把事情辦好', ['Gemini「任務」', 'Claude 對話（直接交辦）', 'ChatGPT「Work」']],
+  code: ['make', '找師傅，把東西做出來', ['Antigravity', 'Claude Code', 'Codex']],
+  on: ['on', '找管家，讓它一直顧著', ['Muse', 'Claude Duet', 'dot（ChatGPT）', 'Gemini「任務」加排程']]
 };
 [['看不懂保單條款，想找人解釋', 'chat'], ['從信箱找出所有訂閱，列成一張表', 'task'], ['把電腦裡兩千張照片分類改名', 'code'], ['幫我的小店做一個網頁', 'code'], ['以後每天早上提醒我今天的重點', 'on'], ['想一句生日卡片的祝福', 'chat']].forEach(([q, k], i) => {
   const b = el('button', { textContent: q });
@@ -125,9 +120,10 @@ const WHO = {
 });
 
 /* ---------- 複製 ---------- */
-[['chat', '聊天', '我是完全的新手。請用生活例子解釋「複利」，然後出一題考我。'],
- ['do', '交辦', '幫我規劃兩天一夜的宜蘭行程，查好營業時間，做成一份可以列印的表格檔案。'],
- ['on', '常駐', '每週日晚上，幫我看下週的行事曆，提醒我撞期和需要提早準備的事。']].forEach(([c, name, txt]) => {
+[['chat', '顧問', '我是完全的新手。請用生活例子解釋「複利」，然後出一題考我。'],
+ ['do', '幫手', '幫我規劃兩天一夜的宜蘭行程，查好營業時間，做成一份可以列印的表格檔案。'],
+ ['make', '師傅', '讀這個資料夾的照片，做成一個可以用手機看的旅行相簿網頁。動手前先告訴我你的計畫。'],
+ ['on', '管家', '每週日晚上，幫我看下週的行事曆，提醒我撞期和需要提早準備的事。']].forEach(([c, name, txt]) => {
   const b = el('button', { className: 'btn', textContent: '複製' });
   b.onclick = async () => {
     try { await navigator.clipboard.writeText(txt); b.textContent = '已複製'; } catch { b.textContent = '請手動選取'; }
