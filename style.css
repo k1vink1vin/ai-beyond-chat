@@ -130,7 +130,7 @@ summary{cursor:pointer;font-weight:700}.src{columns:2;font-size:1rem;margin-top:
   .next-opts button{grid-template-columns:5rem 1fr 3rem}
   .loop{grid-template-columns:1fr;gap:.6rem}.loop li{min-height:0;padding:.8rem 1.1rem}.loop li::after{display:none}.loop-back{margin-left:0}
   .three article{grid-template-rows:none}
-  table{min-width:44rem}.src{columns:1}
+  table{min-width:44rem}table.map{min-width:0;table-layout:fixed}.map th,.map td,.map tbody th{padding:.7rem .45rem;font-size:1rem;width:auto;overflow-wrap:anywhere}.map tr>:first-child{width:19%}.map small{font-size:.86rem}.src{columns:1}
   .bar{gap:.4rem}.bar button,.bar select{padding:.25rem .7rem;min-height:2.8rem}.bar select{max-width:10rem}#fs{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
