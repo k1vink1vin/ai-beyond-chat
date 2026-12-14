@@ -105,8 +105,8 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => { 
 /* ---------- 該找誰 ---------- */
 const WHO = {
   chat: ['chat', '找顧問，你要的是答案', ['Gemini「對話」', 'Claude 對話', 'ChatGPT「Chat」']],
-  task: ['do', '找幫手，把事情辦好', ['Gemini「任務」', 'Claude 對話（直接交辦）', 'ChatGPT「Work」']],
-  code: ['make', '找師傅，把東西做出來', ['Antigravity', 'Claude Code', 'Codex']],
+  task: ['do', '找行政，把事情辦好', ['Gemini「任務」', 'Claude 對話（直接交辦）', 'ChatGPT「Work」']],
+  code: ['make', '找工程師，把東西做出來', ['Antigravity', 'Claude Code', 'Codex']],
   on: ['on', '找管家，讓它一直顧著', ['Muse', 'Claude Duet', 'dot（ChatGPT）', 'Gemini「任務」加排程']]
 };
 [['看不懂保單條款，想找人解釋', 'chat'], ['從信箱找出所有訂閱，列成一張表', 'task'], ['把電腦裡兩千張照片分類改名', 'code'], ['幫我的小店做一個網頁', 'code'], ['以後每天早上提醒我今天的重點', 'on'], ['想一句生日卡片的祝福', 'chat']].forEach(([q, k], i) => {
@@ -121,8 +121,8 @@ const WHO = {
 
 /* ---------- 複製 ---------- */
 [['chat', '顧問', '我是完全的新手。請用生活例子解釋「複利」，然後出一題考我。'],
- ['do', '幫手', '幫我規劃兩天一夜的宜蘭行程，查好營業時間，做成一份可以列印的表格檔案。'],
- ['make', '師傅', '讀這個資料夾的照片，做成一個可以用手機看的旅行相簿網頁。動手前先告訴我你的計畫。'],
+ ['do', '行政', '幫我規劃兩天一夜的宜蘭行程，查好營業時間，做成一份可以列印的表格檔案。'],
+ ['make', '工程師', '讀這個資料夾的照片，做成一個可以用手機看的旅行相簿網頁。動手前先告訴我你的計畫。'],
  ['on', '管家', '每週日晚上，幫我看下週的行事曆，提醒我撞期和需要提早準備的事。']].forEach(([c, name, txt]) => {
   const b = el('button', { className: 'btn', textContent: '複製' });
   b.onclick = async () => {

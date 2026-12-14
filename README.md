@@ -1,6 +1,6 @@
 # 你只跟 AI 聊天嗎？
 
-給只用過聊天 AI 的人看的互動投影片：用顧問、幫手、師傅、管家四種角色，解釋 token、LLM、AI agent 和 Muse 這類常駐 agent，並比較 Google、Anthropic、OpenAI 的產品與訂閱價格。
+給只用過聊天 AI 的人看的互動投影片：用顧問、行政、工程師、管家四種角色，解釋 token、LLM、AI agent 和 Muse 這類常駐 agent，並比較 Google、Anthropic、OpenAI 的產品與訂閱價格，最後整理含 Meta、Microsoft、Grok 的六家對照。
 
 線上觀看：https://k1vink1vin.github.io/ai-beyond-chat/
 

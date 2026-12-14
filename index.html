@@ -6,12 +6,12 @@
 <title>你只跟 AI 聊天嗎？</title>
 <meta name="description" content="給只用過聊天 AI 的人：token、LLM、AI agent、常駐型個人 agent，以及 Gemini、Claude、ChatGPT 三家怎麼對照。">
 <meta property="og:title" content="你只跟 AI 聊天嗎？">
-<meta property="og:description" content="顧問、幫手、師傅、管家：四種 AI 一次搞懂">
+<meta property="og:description" content="顧問、行政、工程師、管家：四種 AI 一次搞懂">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 5h24v17H14l-7 6v-6H4z' fill='%232457e6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -44,14 +44,14 @@
   <div class="roles">
     <article class="chat"><h3><svg aria-hidden="true"><use href="#i-chat"/></svg>顧問</h3><p class="tag">給你答案</p>
       <p class="b">建議第一天赤崁樓、第二天安平、第三天奇美博物館。</p><p class="got">訂房、排表、查公休，還是你自己來</p><p class="rep">Claude 對話</p></article>
-    <article class="do"><h3><svg aria-hidden="true"><use href="#i-do"/></svg>幫手</h3><p class="tag">替你跑腿</p>
+    <article class="do"><h3><svg aria-hidden="true"><use href="#i-do"/></svg>行政</h3><p class="tag">替你辦事</p>
       <p class="b">我查了營業時間，行程表做好，也放進你的行事曆了。</p><p class="got">你交代一件，它做完一件</p><p class="rep">Claude 對話（原 Cowork）</p></article>
-    <article class="make"><h3><svg aria-hidden="true"><use href="#i-make"/></svg>師傅</h3><p class="tag">替你施工</p>
+    <article class="make"><h3><svg aria-hidden="true"><use href="#i-make"/></svg>工程師</h3><p class="tag">替你打造</p>
       <p class="b">我做了一個旅行網頁，地圖、預算、行李清單都在裡面。</p><p class="got">你拿到一個做出來的成品</p><p class="rep">Claude Code</p></article>
     <article class="on"><h3><svg aria-hidden="true"><use href="#i-on"/></svg>管家</h3><p class="tag">一直顧著</p>
       <p class="b">早安，你們訂的餐廳那天臨時公休，要換成哪一家？</p><p class="got">你沒有問，它先來找你</p><p class="rep">Claude Duet</p></article>
   </div>
-  <aside class="notes">由左到右，一個一個講。顧問只出一張嘴；幫手幫你跑腿；師傅帶工具到你家施工，做出一個東西；管家一直記得這件事，主動來找你。這四個顏色整份投影片都代表同樣的角色。這裡先用 Claude 家的產品舉例，後面會對照 Google 和 OpenAI。</aside>
+  <aside class="notes">由左到右，一個一個講。顧問只出一張嘴；行政幫你把瑣事辦好；工程師進到你的電腦，做出一個東西；管家一直記得這件事，主動來找你。這四個顏色整份投影片都代表同樣的角色。這裡先用 Claude 家的產品舉例，後面會對照 Google 和 OpenAI。</aside>
 </section>
 
 <section class="slide" data-title="Token 是什麼">
@@ -118,7 +118,7 @@
 
 <section class="slide tint-do" data-title="Agent 是什麼">
   <h2><svg class="h-ic do"><use href="#i-do"/></svg>AI agent：把「說」變成「做」</h2>
-  <p class="lead">Agent 的大腦還是 LLM，只是多了手：能開檔案、用瀏覽器、操作工具。幫手、師傅、管家都是 agent。</p>
+  <p class="lead">Agent 的大腦還是 LLM，只是多了手：能開檔案、用瀏覽器、操作工具。行政、工程師、管家都是 agent。</p>
   <ol class="loop" id="loop">
     <li><b>你給目標</b><span>「把這 200 張照片照日期分好」</span></li>
     <li><b>想步驟</b><span>先讀拍攝日期，再建資料夾</span></li>
@@ -130,20 +130,20 @@
   <aside class="notes">一句話記住：顧問給你食譜，agent 進廚房煮。後面那四步會自己重複很多圈，這就是它比聊天耗 token 的原因。</aside>
 </section>
 
-<section class="slide" data-title="幫手和師傅">
-  <h2>會動手的先分兩種：幫手和師傅</h2>
+<section class="slide" data-title="行政和工程師">
+  <h2>會動手的先分兩種：行政和工程師</h2>
   <div class="duo">
-    <article class="do"><h3><svg aria-hidden="true"><use href="#i-do"/></svg>幫手，替你跑腿</h3>
+    <article class="do"><h3><svg aria-hidden="true"><use href="#i-do"/></svg>行政，替你辦事</h3>
       <p>在你的信箱、行事曆、雲端文件之間跑來跑去，把事情辦好。</p>
       <ul class="plain"><li>從信箱找出所有訂閱，列成一張表</li><li>查十家餐廳，整理成比較表</li><li>把會議記錄變成簡報</li></ul>
       <p class="rep"><b>Gemini 任務、Claude 對話、ChatGPT Work</b></p></article>
-    <article class="make"><h3><svg aria-hidden="true"><use href="#i-make"/></svg>師傅，到府施工</h3>
+    <article class="make"><h3><svg aria-hidden="true"><use href="#i-make"/></svg>工程師，替你打造</h3>
       <p>進到你電腦的資料夾，帶著工具，把東西做出來或修好。</p>
       <ul class="plain"><li>把兩千張照片分類、改檔名</li><li>做一個婚禮、社團或小店的網頁</li><li>做一個只有你需要的小工具</li></ul>
       <p class="rep"><b>Antigravity、Claude Code 桌面版、Codex</b></p></article>
   </div>
-  <p class="where"><b>師傅原本是給工程師用的，但用中文講就能請。</b>你正在看的這份投影片，就是用中文對 Claude Code 說需求做出來的。</p>
-  <aside class="notes">分辨方法：東西在「雲端服務」裡，找幫手；東西在「電腦資料夾」裡，或要做出一個網頁、工具，找師傅。兩者能力有重疊，不用硬分。第一次請師傅，請給它複製出來的資料夾，不要給唯一的一份檔案。</aside>
+  <p class="where"><b>這些工具原本是給真的工程師用的，但用中文講就能請。</b>你正在看的這份投影片，就是用中文對 Claude Code 說需求做出來的。</p>
+  <aside class="notes">分辨方法：東西在「雲端服務」裡，找行政；東西在「電腦資料夾」裡，或要做出一個網頁、工具，找工程師。兩者能力有重疊，不用硬分。第一次請工程師，請給它複製出來的資料夾，不要給唯一的一份檔案。</aside>
 </section>
 
 <section class="slide tint-on" data-title="Muse 這類是什麼">
@@ -154,8 +154,8 @@
     <div><b>記得你</b><p>它記得你的習慣和長期目標，不用每次重講。</p></div>
     <div><b>會先開口</b><p>發現帳單快到期、行程撞在一起，它主動傳訊息給你。</p></div>
   </div>
-  <div class="vs"><p class="do"><b>幫手</b>交代一件事，做完就收工</p><p class="make"><b>師傅</b>交代一個成品，做好就交件</p><p class="on"><b>管家</b>交代一個責任，它一直顧著</p></div>
-  <aside class="notes">對比句：「幫我整理這個月的帳單」是幫手；「做一個記帳網頁給我」是師傅；「以後帳單都幫我盯著」是管家。寄信、付款這類動作，它們通常會先問你。</aside>
+  <div class="vs"><p class="do"><b>行政</b>交代一件事，做完就收工</p><p class="make"><b>工程師</b>交代一個成品，做好就交件</p><p class="on"><b>管家</b>交代一個責任，它一直顧著</p></div>
+  <aside class="notes">對比句：「幫我整理這個月的帳單」是行政；「做一個記帳網頁給我」是工程師；「以後帳單都幫我盯著」是管家。寄信、付款這類動作，它們通常會先問你。</aside>
 </section>
 
 <section class="slide tint-on" data-title="同類工具">
@@ -166,7 +166,7 @@
       <tr><th>Muse</th><td>Meta</td><td>Muse App、muse.ai</td><td>基本免費，另有訂閱。據報導 12 月 10 日起開放台灣</td></tr>
       <tr><th>dot</th><td>OpenAI</td><td>ChatGPT 裡面，也能接 Slack</td><td>ChatGPT Plus 以上，全球開放</td></tr>
       <tr><th>Claude Duet</th><td>Anthropic</td><td>獨立 App、claude.ai/duet</td><td>Claude Pro 以上，歐洲多數國家除外</td></tr>
-      <tr><th>Grok Bot</th><td>Grok 團隊</td><td>桌面、iOS、Slack</td><td>付費方案</td></tr>
+      <tr><th>Grok Bot</th><td>Grok 團隊</td><td>電腦和手機 App、Slack</td><td>付費方案</td></tr>
       <tr><th>OpenClaw</th><td>開源社群</td><td>自己架，用通訊軟體跟它說話</td><td>軟體免費，需要懂技術</td></tr>
     </tbody>
   </table></div>
@@ -174,19 +174,21 @@
   <aside class="notes">想免費體驗的從 Muse 開始；已經付費訂 ChatGPT 或 Claude 的，先用自己方案裡附的。OpenClaw 要自己顧安全，不建議新手。</aside>
 </section>
 
-<section class="slide" data-title="Gemini 三個入口">
-  <h2>以 Gemini 來說：對話、任務、Antigravity 差在哪？</h2>
-  <p class="lead">拿同一件事來比：整理發票。</p>
-  <div class="three">
+<section class="slide" data-title="Google 加 Muse">
+  <h2>Google 有三種角色，管家先請 Muse</h2>
+  <p class="lead">同樣是整理發票，Gemini 對話、任務、Antigravity 和 Meta 的 Muse 差在哪？</p>
+  <div class="three four">
     <article class="chat"><h3><small>顧問</small>Gemini「對話」</h3><p class="b me">發票要怎麼整理？</p><p class="b chat">可以照月份分類，欄位建議有⋯⋯</p>
       <dl><dt>你拿到</dt><dd>答案</dd><dt>它碰得到</dt><dd>主要是你貼上的內容</dd></dl></article>
-    <article class="do"><h3><small>幫手</small>Gemini「任務」</h3><p class="b me">把 Gmail 裡的發票整理成試算表</p><p class="b do">完成，共 38 筆，試算表在這裡。</p>
+    <article class="do"><h3><small>行政</small>Gemini「任務」</h3><p class="b me">把 Gmail 裡的發票整理成試算表</p><p class="b do">完成，共 38 筆，試算表在這裡。</p>
       <dl><dt>你拿到</dt><dd>做完的事，也能排程重複做</dd><dt>它碰得到</dt><dd>Gmail、日曆、雲端硬碟、瀏覽器</dd></dl></article>
-    <article class="make"><h3><small>師傅</small>Antigravity</h3><p class="b me">把資料夾裡的發票做成記帳網頁</p><p class="b make">網頁可以用了，要看看嗎？</p>
+    <article class="make"><h3><small>工程師</small>Antigravity</h3><p class="b me">把資料夾裡的發票做成記帳網頁</p><p class="b make">網頁可以用了，要看看嗎？</p>
       <dl><dt>你拿到</dt><dd>檔案、程式、網站</dd><dt>它碰得到</dt><dd>你電腦上指定的資料夾</dd></dl></article>
+    <article class="on"><h3><small>管家</small>Muse</h3><p class="b me">以後的發票都幫我顧著</p><p class="b on">這週多了 5 張，有一張金額怪怪的。</p>
+      <dl><dt>你拿到</dt><dd>有人一直盯著，有事才叫你</dd><dt>它碰得到</dt><dd>你連結的信箱、日曆、IG</dd></dl></article>
   </div>
-  <p class="where"><b>去哪裡切換？</b>「對話」和「任務」是 Gemini 輸入框旁的兩個按鈕。Antigravity 是另外下載的電腦軟體。「任務」就是以前的 Gemini Spark，已經改名。</p>
-  <aside class="notes">容易混淆：「對話」裡也能設定排定動作，但適合每日摘要這種重複問答。「任務」的排程會真的去操作你的服務。任務需要年滿 18 歲、個人 Google 帳號，並開啟活動記錄。對話如果連結了 Google 服務，也能查到部分資料。</aside>
+  <p class="where"><b>去哪裡切換？</b>「對話」和「任務」是 Gemini 輸入框旁的兩個按鈕。Antigravity 是另外下載的電腦軟體，Muse 是 Meta 的 App。「任務」就是以前的 Gemini Spark。</p>
+  <aside class="notes">Google 目前沒有獨立的管家產品，所以拿 Meta 的 Muse 來補，它不是 Google 的。「任務」加排程也能定時做事，但要你先設定好。容易混淆：「對話」裡也能設定排定動作，但適合每日摘要這種重複問答。「任務」的排程會真的去操作你的服務。任務需要年滿 18 歲、個人 Google 帳號，並開啟活動記錄。對話如果連結了 Google 服務，也能查到部分資料。</aside>
 </section>
 
 <section class="slide" data-title="三家對照">
@@ -195,9 +197,9 @@
     <thead><tr><th></th><th>Google</th><th>Anthropic</th><th>OpenAI</th></tr></thead>
     <tbody>
       <tr class="chat"><th>顧問<small>問問題</small></th><td>Gemini「對話」</td><td>Claude 對話</td><td>ChatGPT「Chat」</td></tr>
-      <tr class="do"><th>幫手<small>交辦事情</small></th><td>Gemini「任務」</td><td>Claude 對話<small>直接交辦就好，原本叫 Cowork，已合併</small></td><td>ChatGPT「Work」</td></tr>
-      <tr class="make"><th>師傅<small>做東西、動電腦檔案</small></th><td>Antigravity</td><td>Claude Code</td><td>Codex</td></tr>
-      <tr class="on"><th>管家<small>一直顧著</small></th><td>Gemini「任務」加排程<small>最接近，但不是獨立的管家</small></td><td>Claude Duet</td><td>dot</td></tr>
+      <tr class="do"><th>行政<small>交辦事情</small></th><td>Gemini「任務」</td><td>Claude 對話<small>直接交辦就好，原本叫 Cowork，已合併</small></td><td>ChatGPT「Work」</td></tr>
+      <tr class="make"><th>工程師<small>做東西、動電腦檔案</small></th><td>Antigravity</td><td>Claude Code</td><td>Codex</td></tr>
+      <tr class="on"><th>管家<small>一直顧著</small></th><td>Gemini「任務」加排程<small>不是獨立的管家，可以另外搭配 Muse</small></td><td>Claude Duet</td><td>dot</td></tr>
     </tbody>
   </table></div>
   <p class="fine">這是依用途配對，功能並非完全相同，免費版能用到哪些，看第 14 頁。Cowork 合併仍在分批開放，有些帳號還看得到舊介面。</p>
@@ -218,14 +220,14 @@
   <div class="scroll"><table class="price">
     <thead><tr><th>每月</th><th>Google</th><th>Anthropic（Claude）</th><th>OpenAI（ChatGPT）</th></tr></thead>
     <tbody>
-      <tr><th>免費</th><td><span class="pl">免費版</span><strong>NT$0</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i></span><small>額度較少</small></td><td><span class="pl">Free</span><strong>US$0</strong><span class="chips"><i class="chip chat">顧問</i></span><small>額度較少</small></td><td><span class="pl">免費版</span><strong>NT$0</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i></span><small>幫手、師傅額度有限</small></td></tr>
-      <tr><th>入門</th><td><span class="pl">AI Plus</span><strong>NT$165</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i></span><small>免費版 2 倍用量、400 GB</small></td><td class="none">沒有這一級</td><td><span class="pl">Go</span><strong>NT$270</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i></span><small>額度多一些，可能有廣告</small></td></tr>
-      <tr class="hot"><th>主力</th><td><span class="pl">AI Pro</span><strong>NT$650</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i></span><small>免費版 4 倍用量、5 TB</small></td><td><span class="pl">Pro</span><strong>US$20</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i><i class="chip on">管家</i></span><small>年繳平均每月 US$17</small></td><td><span class="pl">Plus</span><strong>NT$690</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i><i class="chip on">管家</i></span><small>額度更高</small></td></tr>
-      <tr><th>重度</th><td><span class="pl">AI Ultra</span><strong>NT$3,300 / 6,500</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i></span><small>Pro 的 5 倍 / 20 倍用量</small></td><td><span class="pl">Max / Ultra</span><strong>US$100 / 200</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i><i class="chip on">管家</i></span><small>每週為 Pro 的 5 倍 / 10 倍</small></td><td><span class="pl">Pro</span><strong>NT$3,300 起</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">幫手</i><i class="chip make">師傅</i><i class="chip on">管家</i></span><small>三種用量可選</small></td></tr>
+      <tr><th>免費</th><td><span class="pl">免費版</span><strong>NT$0</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i></span><small>額度較少</small></td><td><span class="pl">Free</span><strong>US$0</strong><span class="chips"><i class="chip chat">顧問</i></span><small>額度較少</small></td><td><span class="pl">免費版</span><strong>NT$0</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i></span><small>行政、工程師額度有限</small></td></tr>
+      <tr><th>入門</th><td><span class="pl">AI Plus</span><strong>NT$165</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i></span><small>免費版 2 倍用量、400 GB</small></td><td class="none">沒有這一級</td><td><span class="pl">Go</span><strong>NT$270</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i></span><small>額度多一些，可能有廣告</small></td></tr>
+      <tr class="hot"><th>主力</th><td><span class="pl">AI Pro</span><strong>NT$650</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i></span><small>免費版 4 倍用量、5 TB</small></td><td><span class="pl">Pro</span><strong>US$20</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i><i class="chip on">管家</i></span><small>年繳平均每月 US$17</small></td><td><span class="pl">Plus</span><strong>NT$690</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i><i class="chip on">管家</i></span><small>額度更高</small></td></tr>
+      <tr><th>重度</th><td><span class="pl">AI Ultra</span><strong>NT$3,300 / 6,500</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i></span><small>Pro 的 5 倍 / 20 倍用量</small></td><td><span class="pl">Max / Ultra</span><strong>US$100 / 200</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i><i class="chip on">管家</i></span><small>每週為 Pro 的 5 倍 / 10 倍</small></td><td><span class="pl">Pro</span><strong>NT$3,300 起</strong><span class="chips"><i class="chip chat">顧問</i><i class="chip do">行政</i><i class="chip make">工程師</i><i class="chip on">管家</i></span><small>三種用量可選</small></td></tr>
     </tbody>
   </table></div>
   <p class="fine">2026 年 12 月 14 日查自三家官方價格頁。Claude 以美元計價、未含稅。Google 沒有獨立的管家，最接近的是「任務」加排程。</p>
-  <aside class="notes">先看主力那一列：三家都落在一個月六七百元上下。差別在：Claude 免費版只有顧問；Google 和 ChatGPT 免費版就能小試幫手和師傅，其中 ChatGPT 的幫手（Work）在免費版和 Go 只能用桌面版。管家要 Claude Pro 或 ChatGPT Plus 起。手機 App 內購的價格可能和網頁不同。</aside>
+  <aside class="notes">先看主力那一列：三家都落在一個月六七百元上下。差別在：Claude 免費版只有顧問；Google 和 ChatGPT 免費版就能小試行政和工程師，其中 ChatGPT 的行政（Work）在免費版和 Go 只能用桌面版。管家要 Claude Pro 或 ChatGPT Plus 起。手機 App 內購的價格可能和網頁不同。</aside>
 </section>
 
 <section class="slide" data-title="推薦情境">
@@ -233,7 +235,7 @@
   <div class="recs">
     <div><p>偶爾問問題、寫寫信</p><p><b>先不用花錢</b>三家免費版都試試，挑講話最合你意的</p></div>
     <div><p>想花小錢，額度多一點</p><p><b>Google AI Plus，NT$165</b>三家最便宜的付費方案，還多了雲端空間</p></div>
-    <div><p>工作和照片都在 Google 上</p><p><b>Google AI Pro，NT$650</b>幫手直接接 Gmail、日曆、雲端硬碟，附 5 TB</p></div>
+    <div><p>工作和照片都在 Google 上</p><p><b>Google AI Pro，NT$650</b>行政直接接 Gmail、日曆、雲端硬碟，附 5 TB</p></div>
     <div><p>想做網頁或小工具</p><p><b>先用免費的 Antigravity 或 Codex</b>額度不夠，再訂 Claude Pro 或 ChatGPT Plus</p></div>
     <div><p>四種角色都想用，包括管家</p><p><b>ChatGPT Plus 或 Claude Pro</b>功能配對相近，選你平常聊得順的那一家</p></div>
     <div><p>已經付費，每週都用到上限</p><p><b>再考慮三千元以上的方案</b>還沒碰到上限，升級就沒有意義</p></div>
@@ -273,11 +275,36 @@
       <li><a href="https://claude.com/pricing">Anthropic：Claude 價格</a></li>
       <li><a href="https://chatgpt.com/zh-Hant/pricing/">OpenAI：ChatGPT 台灣價格</a></li>
       <li><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/">Meta：Muse</a></li>
+      <li><a href="https://ai.meta.com/meta-ai/assistant/">Meta：Meta AI</a></li>
+      <li><a href="https://developer.meta.com/ai/resources/blog/build-with-muse-code/">Meta：Muse Code</a></li>
+      <li><a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">Microsoft：新版 Copilot 與 Autopilot</a></li>
+      <li><a href="https://www.microsoft.com/en-us/copilot/features/cowork">Microsoft：Copilot Cowork</a></li>
+      <li><a href="https://docs.grok.com/grok-bot/overview">Grok：Grok Bot</a></li>
+      <li><a href="https://help.x.com/en/using-x/about-grok">Grok：搜尋 X 公開貼文</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/copilot/autopilot/get-started">Microsoft：Autopilot 使用條件</a></li>
+      <li><a href="https://x.ai/build">Grok：Grok Build</a></li>
       <li><a href="https://www.tokenpost.com/news/technology/72045">TokenPost：Muse 開放台灣（媒體報導）</a></li>
       <li><a href="https://theforloops.com/posts/personal-agents-muse-grok-bot-claude-duet-openai-dots">The For Loops：個人 agent 比較（Grok Bot、OpenClaw）</a></li>
     </ul>
   </details>
   <aside class="notes">收尾：不用一次學會全部。會聊天的人，下一步就是試著把一件小事「交辦」出去。</aside>
+</section>
+
+<section class="slide" data-title="六家總整理">
+  <h2>六家 AI 的四種角色，各有什麼優勢？</h2>
+  <div class="scroll"><table class="six">
+    <thead><tr><th></th><th class="chat">顧問</th><th class="do">行政</th><th class="make">工程師</th><th class="on">管家</th><th>優勢</th></tr></thead>
+    <tbody>
+      <tr><th>Google</th><td class="chat">Gemini「對話」</td><td class="do">Gemini「任務」</td><td class="make">Antigravity</td><td class="on">「任務」加排程<small>最接近</small></td><td class="adv"><b>接自家服務</b>YouTube、Gmail、地圖、相簿、雲端硬碟</td></tr>
+      <tr><th>Anthropic</th><td class="chat">Claude 對話</td><td class="do">Claude 對話<small>原 Cowork</small></td><td class="make">Claude Code</td><td class="on">Claude Duet</td><td class="adv"><b>角色之間接得起來</b>記憶、技能和連結的工具，管家也能接著用</td></tr>
+      <tr><th>OpenAI</th><td class="chat">ChatGPT「Chat」</td><td class="do">ChatGPT「Work」</td><td class="make">Codex</td><td class="on">dot</td><td class="adv"><b>四種都在 ChatGPT 裡</b>免費版能試前三種，dot 還能接 Slack、Teams</td></tr>
+      <tr><th>Meta</th><td class="chat">Meta AI</td><td class="do">Muse</td><td class="make">Muse Code<small>測試版，給開發者</small></td><td class="on">Muse</td><td class="adv"><b>接社群</b>Meta AI 會引用 FB、IG、Threads 公開貼文，Muse 能連 IG</td></tr>
+      <tr><th>Microsoft</th><td class="chat">Copilot Chat</td><td class="do">Copilot Cowork</td><td class="make">GitHub Copilot<small>另有 Copilot Code</small></td><td class="on">Autopilot<small>美國企業搶先試用中</small></td><td class="adv"><b>接 Office</b>直接改 Word、Excel、PowerPoint，也接 Outlook、Teams</td></tr>
+      <tr><th>Grok</th><td class="chat">Grok</td><td class="do">Grok Bot</td><td class="make">Grok Build</td><td class="on">Grok Bot</td><td class="adv"><b>接 X</b>能搜尋 X 上的即時討論，也能在 X 上標記 @bot 交辦</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fine">2026 年 12 月 14 日查證。依用途配對，同一個產品可能兼任兩種角色。部分功能依地區和方案開放。</p>
+  <aside class="notes">看優勢這一欄就好：AI 本身越來越像，差別在它接得到你的哪些東西。常看 YouTube、用 Gmail，選 Google；經營 FB、IG、Threads，看 Meta；公司用 Office，看 Microsoft；追 X 上的即時話題，看 Grok。Meta 和 Grok 沒有另外的行政產品，所以管家兼任。Muse 能不能直接發文，官方頁面沒有寫明，有部落客實測可以，先不要打包票。</aside>
 </section>
 
 </main>
@@ -290,6 +317,6 @@
   <button id="fs">全螢幕</button>
 </nav>
 <div id="prog" aria-hidden="true"></div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

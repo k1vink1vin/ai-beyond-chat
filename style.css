@@ -96,6 +96,9 @@ thead th{background:var(--ink);color:#fff}tbody th{font-size:1.4rem;font-weight:
 .three h3{color:var(--c);font-size:1.6rem;font-weight:900}.three h3 small{display:inline-block;background:var(--c);color:#fff;font-size:1rem;border-radius:.4rem;padding:.1rem .6rem;margin-right:.6rem;vertical-align:.2rem}
 .three .b{font-size:1.1rem}
 .three dl{border-top:1px solid var(--line);padding-top:.5rem;font-size:1.1rem;align-self:start}.three dt{color:var(--soft);font-size:1rem}.three dd{font-weight:700}
+.four{grid-template-columns:repeat(4,1fr);gap:1rem}.four article{padding:1.1rem 1.1rem;grid-template-rows:auto 5.2rem 5.2rem auto}.four h3{font-size:1.4rem}.four .b{font-size:1.05rem;padding:.6rem 1rem}
+.six th,.six td{padding:.5rem .8rem;line-height:1.4}.six thead .chat,.six thead .do,.six thead .make,.six thead .on{background:var(--c)}.six tbody td:not(.adv){background:var(--l);font-weight:700;font-size:1.1rem;width:15%;border-color:#fff}
+.six small{display:block;font-size:.9rem;font-weight:400}.six tbody th{font-size:1.25rem}.six .adv{font-size:1rem}.six .adv b{display:block;font-size:1.15rem}
 .where{font-size:1.15rem}.where b{margin-right:.6rem}
 
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
@@ -124,13 +127,13 @@ summary{cursor:pointer;font-weight:700}.src{columns:2;font-size:1rem;margin-top:
   .slide{padding:1.8rem 1.3rem;justify-content:safe center}
   h1{font-size:3.6rem}h2{font-size:2rem}h2 br{display:none}.lead{font-size:1.25rem}
   .h-ic{width:2.2rem;height:2.2rem;margin-right:.5rem;vertical-align:-.45rem}
-  .cover.active,.two,.wide-l,.duo,.recs>div,.traits,.vs,.three,.pick,.rules{grid-template-columns:1fr;gap:1.2rem}
+  .cover.active,.two,.wide-l,.duo,.recs>div,.four,.traits,.vs,.three,.pick,.rules{grid-template-columns:1fr;gap:1.2rem}
   .cover.active{align-content:center}.cover-chat{font-size:1.2rem}.traits,.vs{gap:.8rem}
   .roles{grid-template-columns:1fr 1fr;gap:.7rem}.roles article{grid-template-rows:auto;padding:.9rem}.roles .b{font-size:1.05rem;padding:.6rem .8rem}.recs>div{gap:.2rem}
   .tok-box{flex-direction:column;align-items:flex-start;gap:.6rem}.tok-text{font-size:1.5rem}.next-text{font-size:1.6rem}
   .next-opts button{grid-template-columns:5rem 1fr 3rem}
   .loop{grid-template-columns:1fr;gap:.6rem}.loop li{min-height:0;padding:.8rem 1.1rem}.loop li::after{display:none}.loop-back{margin-left:0}
-  .three article{grid-template-rows:none}
+  .three article,.four article{grid-template-rows:none}.six tbody th,.six thead th:first-child{position:sticky;left:0;background:var(--card);z-index:1}.six thead th:first-child{background:var(--ink)}
   table{min-width:44rem}table.price{min-width:0;table-layout:fixed}.price th,.price td{padding:.5rem .4rem;width:auto}.price tr>:first-child{width:14%;font-size:1rem;white-space:normal}.price .pl,.price strong{display:block;margin:0}.price strong{font-size:1.05rem}.price small{font-size:.86rem}.chips{display:flex;flex-wrap:wrap;margin:.2rem 0}table.map{min-width:0;table-layout:fixed}.map th,.map td,.map tbody th{padding:.7rem .45rem;font-size:1rem;width:auto;overflow-wrap:anywhere}.map tr>:first-child{width:19%}.map small{font-size:.86rem}.src{columns:1}
   .bar{gap:.4rem}.bar button,.bar select{padding:.25rem .7rem;min-height:2.8rem}.bar select{max-width:10rem}#fs,#notesBtn{display:none}
 }
